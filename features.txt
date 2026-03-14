@@ -1,0 +1,25 @@
+BookSummarizer - Application Features & Uniqueness
+
+1. Real-Time Streaming AI Summarization
+- Feature: Users can upload PDF or TXT files (or paste text directly), and the application uses a locally hosted, Hugging Face `sshleifer/distilbart-cnn-12-6` model to generate comprehensive summaries.
+- Uniqueness: Unlike traditional APIs that make users wait for the full response, the backend uses a custom streaming generator `StreamingResponse` to stream the summary back to the frontend in real-time. It automatically chunks and processes massive documents seamlessly.
+
+2. Context-Aware "Book Buddy" Chat (RAG Engine)
+- Feature: An integrated QA system powered by `deepset/roberta-base-squad2`. 
+- Uniqueness: Users can chat with individual books, but they can *also* engage in a "Global Chat" to ask questions spanning their entire uploaded library. The system dynamically retrieves the most relevant chunks across all uploaded books to answer the query.
+
+3. Automated Mind Map Generation
+- Feature: Generates visual representations of a book's core themes.
+- Uniqueness: Instead of relying on generic models, the backend uses a custom NLP extraction algorithm (counting noun phrases, N-grams, and factual sentences) to pull the most pertinent topics from the book and dynamically formats them into a beautifully rendered Mermaid.js diagram graph in the browser.
+
+4. Smart Quiz Generation
+- Feature: Tests user comprehension of the uploaded materials.
+- Uniqueness: The `RAGEngine` identifies "fact-rich" sentences within the text structure (filtering out stop-words) to automatically generate multiple-choice questions. If the text is short, it gracefully falls back to a theme-based conceptual quiz format.
+
+5. High-Performance, Multi-User Scaling
+- Feature: Secure authentication and a personal "Intelligent Library" for each user via Supabase.
+- Uniqueness: Real-time ML model execution is heavily optimized for multi-tenant usage. Deep learning inference runs on isolated ThreadPoolExecutors, and heavy models (like the RAG QA pipeline) are lazy-loaded via the FastAPI lifespan context manager. This ensures the frontend UI, user libraries, and CRUD operations remain ultra-fast, even when other users on the server are simultaneously running 100% GPU/CPU intensive tasks.
+
+6. Asynchronous Database Architecture
+- Feature: Persistent cloud storage.
+- Uniqueness: All endpoints utilize asynchronous wrappers to communicate with Supabase, preventing blocking I/O loops and guaranteeing maximum responsiveness during library exploration or book deletion.
