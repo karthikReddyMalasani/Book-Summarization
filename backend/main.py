@@ -626,4 +626,4 @@ async def track_and_save_summary(book_id: str, generator, summary_type: str, chu
             asyncio.create_task(save_to_db())
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+    uvicorn.run("main:app", host="127.0.0.1", port=8001, reload=True)
